@@ -1,16 +1,12 @@
-/* Bandeau décoratif de logos (vrais logos officiels) avec bouton Pause / Lecture */
 
 import { SKILLS, MARQUEE_TECHS } from './data/skills.js';
-
 export function initMarquee() {
 const band = document.getElementById('marquee-band');
 const track = document.getElementById('marquee-track');
 const toggleBtn = document.getElementById('marquee-toggle');
 if (!band || !track || !toggleBtn) return;
-
 const byName = new Map(SKILLS.map((s) => [s.name, s]));
 const items = MARQUEE_TECHS.map((name) => byName.get(name)).filter(Boolean);
-
 const renderSet = (hidden = false) =>
 items
 .map(
@@ -21,9 +17,7 @@ items
 </span>`
 )
 .join('');
-
 track.innerHTML = renderSet(false) + renderSet(true);
-
 let paused = false;
 toggleBtn.addEventListener('click', () => {
 paused = !paused;

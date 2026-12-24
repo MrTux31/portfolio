@@ -1,8 +1,6 @@
 import { GLOSSARY } from './data/glossary.js';
-
 let tip = null, active = null, timer = null, pinned = false, inBtn = false, inTip = false;
 const ID = 'glossary-tooltip', M = 12, G = 10;
-
 function el() {
 if (tip) return tip;
 tip = document.createElement('div');
@@ -13,7 +11,6 @@ tip.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { i
 tip.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { inTip = false; sched(); } });
 return document.body.appendChild(tip);
 }
-
 function place() {
 if (!tip || !active) return;
 const r = active.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
@@ -28,7 +25,6 @@ tip.dataset.placement = p;
 tip.style.left = `${Math.round(left)}px`; tip.style.top = `${Math.round(top)}px`;
 tip.style.setProperty('--arrow-x', `${Math.round(ax)}px`);
 }
-
 function open(btn, pin = false) {
 const def = GLOSSARY[btn.dataset.tooltipTerm];
 if (!def) return;
@@ -38,7 +34,6 @@ active = btn; pinned = pin; n.textContent = def; n.hidden = false; n.setAttribut
 btn.setAttribute('aria-describedby', ID); btn.setAttribute('aria-expanded', 'true');
 place(); requestAnimationFrame(() => { if (active === btn) n.classList.add('is-open'); });
 }
-
 function close() {
 clearTimeout(timer); pinned = inBtn = inTip = false;
 if (active) { active.removeAttribute('aria-describedby'); active.setAttribute('aria-expanded', 'false'); active = null; }
@@ -47,12 +42,10 @@ tip.classList.remove('is-open'); tip.setAttribute('aria-hidden', 'true');
 const ref = tip; setTimeout(() => { if (!active) ref.hidden = true; }, 165);
 }
 }
-
 function sched() {
 clearTimeout(timer); if (pinned) return;
 timer = setTimeout(() => { if (!inBtn && !inTip && document.activeElement !== active) close(); }, 100);
 }
-
 export function initTooltips(root = document) {
 root.querySelectorAll('[data-tooltip-term]').forEach((btn) => {
 if (btn.dataset.tb) return; btn.dataset.tb = '1'; btn.setAttribute('aria-expanded', 'false');

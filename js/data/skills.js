@@ -1,96 +1,56 @@
-/* Compétences techniques avec logos officiels locaux (Devicon & Simple Icons) */
-
-export const SKILL_CATEGORIES = [
-'Tout',
-'Langages',
-'Développement',
-'Bases de données',
-'Qualité et tests',
-'Outils et environnement'
-];
-
+const I=(n)=>'assets/icons/'+n+'.svg';
+export const SKILL_CATEGORIES = ['Tout', 'Langages', 'Développement', 'Bases de données', 'Outils et environnement'];
 export const SKILLS = [
-// Langages
-{ name: 'Java', category: 'Langages', icon: 'assets/icons/java.svg' },
-{ name: 'Python', category: 'Langages', icon: 'assets/icons/python.svg' },
-{ name: 'TypeScript', category: 'Langages', icon: 'assets/icons/typescript.svg' },
-{ name: 'C++', category: 'Langages', icon: 'assets/icons/cpp.svg' },
-{ name: 'PHP', category: 'Langages', icon: 'assets/icons/php.svg' },
-{ name: 'SQL', category: 'Langages', icon: 'assets/icons/sql.svg' },
-{ name: 'Cypher', category: 'Langages', icon: 'assets/icons/cypher.svg' },
-{ name: 'HTML', category: 'Langages', icon: 'assets/icons/html.svg' },
-{ name: 'CSS', category: 'Langages', icon: 'assets/icons/css.svg' },
-{ name: 'Bash', category: 'Langages', icon: 'assets/icons/bash.svg' },
-
-// Développement
-{ name: 'Angular', category: 'Développement', icon: 'assets/icons/angular.svg' },
-{ name: 'Vue.js', category: 'Développement', icon: 'assets/icons/vue.svg' },
-{ name: 'Django', category: 'Développement', icon: 'assets/icons/django.svg' },
-{ name: 'Symfony', category: 'Développement', icon: 'assets/icons/symfony.svg' },
-{ name: 'JavaFX', category: 'Développement', icon: 'assets/icons/javafx.svg' },
-{ name: 'Qt', category: 'Développement', icon: 'assets/icons/qt.svg' },
-{ name: 'Godot', category: 'Développement', icon: 'assets/icons/godot.svg' },
-{ name: 'PlatformIO', category: 'Développement', icon: 'assets/icons/platformio.svg' },
-{ name: 'MQTT', category: 'Développement', icon: 'assets/icons/mqtt.svg' },
-
-// Bases de données
-{ name: 'Oracle Database', category: 'Bases de données', icon: 'assets/icons/oracle.svg' },
-{ name: 'MySQL', category: 'Bases de données', icon: 'assets/icons/mysql.svg' },
-{ name: 'MariaDB', category: 'Bases de données', icon: 'assets/icons/mariadb.svg' },
-{ name: 'Neo4j', category: 'Bases de données', icon: 'assets/icons/neo4j.svg' },
-
-// Qualité et tests
-{ name: 'JUnit', category: 'Qualité et tests', icon: 'assets/icons/junit.svg' },
-{ name: 'pytest', category: 'Qualité et tests', icon: 'assets/icons/pytest.svg' },
-{ name: 'unittest', category: 'Qualité et tests', icon: 'assets/icons/unittest.svg' },
-{ name: 'Vitest', category: 'Qualité et tests', icon: 'assets/icons/vitest.svg' },
-{ name: 'Cypress', category: 'Qualité et tests', icon: 'assets/icons/cypress.svg' },
-{ name: 'GitLab CI', category: 'Qualité et tests', icon: 'assets/icons/gitlabci.svg' },
-
-// Outils et environnement
-{ name: 'Git', category: 'Outils et environnement', icon: 'assets/icons/git.svg' },
-{ name: 'GitHub', category: 'Outils et environnement', icon: 'assets/icons/github.svg' },
-{ name: 'GitLab', category: 'Outils et environnement', icon: 'assets/icons/gitlab.svg' },
-{ name: 'Maven', category: 'Outils et environnement', icon: 'assets/icons/maven.svg' },
-{ name: 'Poetry', category: 'Outils et environnement', icon: 'assets/icons/poetry.svg' },
-{ name: 'Linux', category: 'Outils et environnement', icon: 'assets/icons/linux.svg' },
-{ name: 'Windows', category: 'Outils et environnement', icon: 'assets/icons/windows.svg' },
-{ name: 'Docker', category: 'Outils et environnement', icon: 'assets/icons/docker.svg' },
-{ name: 'VS Code', category: 'Outils et environnement', icon: 'assets/icons/vscode.svg' },
-{ name: 'HTTP', category: 'Outils et environnement', icon: 'assets/icons/http.svg' },
-{ name: 'SSH', category: 'Outils et environnement', icon: 'assets/icons/ssh.svg' },
-{ name: 'SFTP', category: 'Outils et environnement', icon: 'assets/icons/sftp.svg' }
+{name:'Python',category:'Langages',icon:I('python')},
+{name:'Java',category:'Langages',icon:I('java')},
+{name:'C++',category:'Langages',icon:I('cpp')},
+{name:'TypeScript',category:'Langages',icon:I('typescript')},
+{name:'PHP',category:'Langages',icon:I('php')},
+{name:'Bash',category:'Langages',icon:I('bash')},
+{name:'HTML',category:'Langages',icon:I('html')},
+{name:'CSS',category:'Langages',icon:I('css')},
+{name:'GDScript',category:'Langages',icon:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23478cbf'/%3E%3Cpath d='M17 8h21l11 11v34a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z' fill='%23fff'/%3E%3Cpath d='M38 8v8a3 3 0 0 0 3 3h8z' fill='%23bcd9ec'/%3E%3Cg transform='translate(21 21) scale(1.35)' fill='%23478cbf'%3E%3Cpath d='m7 1-.565 2.258a5 5 0 0 0-.689.28L3.758 2.343 2.344 3.758l1.195 1.994a5 5 0 0 0-.285.685L1 7v2l2.258.564a5 5 0 0 0 .279.688l-1.193 1.99 1.414 1.414 1.994-1.195a5 5 0 0 0 .685.285L7 15h2l.564-2.258a5 5 0 0 0 .688-.28l1.99 1.194 1.414-1.414-1.195-1.994a5 5 0 0 0 .285-.685L15 9V7l-2.258-.564a5 5 0 0 0-.28-.688l1.194-1.99-1.414-1.414-1.994 1.195a5 5 0 0 0-.686-.285L9 1H7zm1 5a2 2 0 0 1 0 4 2 2 0 0 1 0-4z'/%3E%3C/g%3E%3C/svg%3E"},
+{name:'Vue.js',category:'Développement',icon:I('vue')},
+{name:'Angular',category:'Développement',icon:I('angular')},
+{name:'Django',category:'Développement',icon:I('django')},
+{name:'Symfony',category:'Développement',icon:I('symfony')},
+{name:'Qt',category:'Développement',icon:I('qt')},
+{name:'JavaFX',category:'Développement',icon:I('javafx')},
+{name:'Godot',category:'Développement',icon:I('godot')},
+{name:'Arduino',category:'Développement',icon:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 32c-4.6-7.8-9.5-12.5-17-12.5a12.5 12.5 0 0 0 0 25c7.5 0 12.4-4.7 17-12.5zm0 0c4.6-7.8 9.5-12.5 17-12.5a12.5 12.5 0 0 1 0 25c-7.5 0-12.4-4.7-17-12.5z' fill='none' stroke='%2300979D' stroke-width='4.4' stroke-linejoin='round'/%3E%3Cpath d='M10.5 32h9M15 27.5v9M44 32h10' fill='none' stroke='%2300979D' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E"},
+{name:'Blynk',category:'Développement',icon:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F3045'/%3E%3Cpath d='M20 15v34M20 15h7a8 8 0 0 1 0 16h-7M20 31h9a9 9 0 0 1 0 18h-9' fill='none' stroke='%2324C48E' stroke-width='6.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg fill='%23F2F5F5'%3E%3Ccircle cx='20' cy='15' r='3.2'/%3E%3Ccircle cx='20' cy='49' r='3.2'/%3E%3Ccircle cx='20' cy='31' r='3.2'/%3E%3Ccircle cx='35' cy='23' r='3.2'/%3E%3Ccircle cx='38' cy='40' r='3.2'/%3E%3C/g%3E%3C/svg%3E"},
+{name:'SQL',category:'Bases de données',icon:I('sql')},
+{name:'Oracle Database',category:'Bases de données',icon:I('oracle')},
+{name:'MariaDB',category:'Bases de données',icon:I('mariadb')},
+{name:'MySQL',category:'Bases de données',icon:I('mysql')},
+{name:'Neo4j',category:'Bases de données',icon:I('neo4j')},
+{name:'Cypher',category:'Bases de données',icon:I('cypher')},
+{name:'Git',category:'Outils et environnement',icon:I('git')},
+{name:'GitHub',category:'Outils et environnement',icon:I('github')},
+{name:'GitLab',category:'Outils et environnement',icon:I('gitlab')},
+{name:'GitLab CI',category:'Outils et environnement',icon:I('gitlabci')},
+{name:'Docker',category:'Outils et environnement',icon:I('docker')},
+{name:'Linux',category:'Outils et environnement',icon:I('linux')},
+{name:'Windows',category:'Outils et environnement',icon:I('windows')},
+{name:'VS Code',category:'Outils et environnement',icon:I('vscode')},
+{name:'Maven',category:'Outils et environnement',icon:I('maven')},
+{name:'Poetry',category:'Outils et environnement',icon:I('poetry')},
+{name:'PlatformIO',category:'Outils et environnement',icon:I('platformio')},
+{name:'MQTT',category:'Outils et environnement',icon:I('mqtt')},
+{name:'SSH',category:'Outils et environnement',icon:I('ssh')},
+{name:'SFTP',category:'Outils et environnement',icon:I('sftp')},
+{name:'HTTP',category:'Outils et environnement',icon:I('http')},
+{name:'unittest',category:'Outils et environnement',icon:I('unittest')},
+{name:'pytest',category:'Outils et environnement',icon:I('pytest')},
+{name:'JUnit',category:'Outils et environnement',icon:I('junit')},
+{name:'Vitest',category:'Outils et environnement',icon:I('vitest')},
+{name:'Cypress',category:'Outils et environnement',icon:I('cypress')},
+{name:'MobaXterm',category:'Outils et environnement',icon:'https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/mobaxterm.webp',fallback:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='24' fill='%230d1826'/%3E%3Cpath d='M32 44l28 18-28 18z' fill='%23e8443a'/%3E%3Cpath d='M68 82h30' stroke='%239bd32e' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E"}
 ];
-
-/* Bloc statique sous la grille — non cliquable, indépendant des filtres */
+export const MARQUEE_TECHS = ['Python', 'Java', 'TypeScript', 'C++', 'Vue.js', 'Django', 'Qt', 'Docker', 'GitLab CI', 'Oracle Database', 'Neo4j', 'Godot', 'Linux', 'Git'];
+const S = (d) => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 export const METHODS = [
-{
-index: '01',
-variant: 'arch',
-title: 'Architecture',
-description: 'Je conçois pour que le code reste facile à faire évoluer.',
-icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><rect x="9" y="15" width="6" height="6" rx="1.5"/><path d="M6 9v3a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9"/><path d="M12 14v1"/></svg>`,
-items: ['SOLID', 'Design patterns', 'MVC', 'Architectures modulaires', 'UML']
-},
-{
-index: '02',
-variant: 'agile',
-title: 'Gestion de projet',
-description: 'J’avance par sprints courts, avec des retours réguliers.',
-icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>`,
-items: ['Scrum', 'Product backlog', 'User stories', 'Points client']
-},
-{
-index: '03',
-variant: 'doc',
-title: 'Documentation',
-description: 'J’écris pour les développeurs comme pour les utilisateurs.',
-icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/></svg>`,
-items: ['Documentation technique', 'Documentation utilisateur']
-}
-];
-
-export const MARQUEE_TECHS = [
-'Python', 'Java', 'TypeScript', 'C++', 'Vue.js', 'Django', 'Qt', 'Docker',
-'GitLab CI', 'Oracle Database', 'Neo4j', 'Godot', 'Linux', 'Git'
+{ index:'01', variant:'arch', title:'Architecture', description:'Je conçois des applications claires et maintenables : code découpé en modules, responsabilités séparées et choix documentés pour faciliter la reprise.', items:['SOLID', 'Design patterns', 'MVC', 'Architectures modulaires', 'UML'], icon:S('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/>')},
+{ index:'02', variant:'agile', title:'Gestion de projet', description:'Je travaille en équipe avec des méthodes agiles : tâches courtes, priorisées ensemble et livrées progressivement.', items:['Scrum', 'Product backlog', 'User stories', 'Points client'], icon:S('<path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/>')},
+{ index:'03', variant:'doc', title:'Documentation', description:'Je documente la conception et l’usage de mes projets (UML, README, dictionnaire de données) pour un code compréhensible et transmissible.', items:['UML', 'README', 'Dictionnaire de données'], icon:S('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/>')}
 ];

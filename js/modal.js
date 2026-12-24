@@ -21,17 +21,13 @@ if(typeof state.onCloseCallback==='function')state.onCloseCallback();
 }
 function stepItem(d){if(state.items.length<2)return;state.currentIndex=(state.currentIndex+d+state.items.length)%state.items.length;state.imageIndex=0;renderCurrentItem();els.scrollArea.scrollTop=0;}
 function stepImage(d){const images=state.items[state.currentIndex]?.images||[];if(images.length<2)return;state.imageIndex=(state.imageIndex+d+images.length)%images.length;updateGalleryImage();}
-
 function renderCurrentItem() {
 const item = state.items[state.currentIndex];
 if (!item) return;
-
 els.title.textContent = item.title;
 els.context.textContent = item.context || item.period || '';
-
 const images = item.images || [];
 const hasMultipleItems = state.items.length > 1;
-
 els.footer.style.display = hasMultipleItems ? 'flex' : 'none';
 if (hasMultipleItems) {
 const labelPrev = item.type === 'experience' ? 'Expérience précédente' : 'Projet précédent';
@@ -39,15 +35,13 @@ const labelNext = item.type === 'experience' ? 'Expérience suivante' : 'Projet 
 els.prevItemBtn.querySelector('span').textContent = labelPrev;
 els.nextItemBtn.querySelector('span').textContent = labelNext;
 }
-
 const parts = [];
-
 if(images.length>0){
 const first=images[state.imageIndex];
 parts.push(`<div class="modal-gallery"><div class="gallery-stage"><img id="modal-main-img" src="${first.src}" alt="${escapeAttr(first.caption||item.title)}" title="Cliquer pour agrandir" />${images.length>1?'<button type="button" class="gallery-nav-btn gallery-prev" id="gallery-prev" aria-label="Image précédente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="gallery-nav-btn gallery-next" id="gallery-next" aria-label="Image suivante"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>':''}</div><div class="gallery-caption-bar"><span id="modal-img-caption">${escapeHtml(first.caption||'')}</span><span class="gallery-counter" id="modal-img-counter">${state.imageIndex+1} / ${images.length}</span></div><span class="gallery-kbd-hint">Cliquer sur l’image pour agrandir · ← → naviguer · Échap fermer</span>${images.length>1?`<div class="gallery-thumbs" id="gallery-thumbs">${images.map((img,i)=>`<button type="button" class="gallery-thumb${i===state.imageIndex?' is-active':''}" data-thumb="${i}" aria-label="Voir image ${i+1} : ${escapeAttr(img.caption||'')}"><img src="${img.src}" alt="" loading="lazy" /></button>`).join('')}</div>`:''}</div>`);
 }
 parts.push(`<p class="modal-description">${escapeHtml(item.description)}</p>`);
-if(item.highlights?.length)parts.push(`<div class="modal-section"><h3>Mes réalisations</h3><ul class="modal-list">${item.highlights.map(h=>`<li>${escapeHtml(h)}</li>`).join('')}</ul></div>`);
+if(item.highlights?.length)parts.push(`<div class="modal-section"><h3>${item.filterTags?'Travail réalisé':'Mes réalisations'}</h3><ul class="modal-list">${item.highlights.map(h=>`<li>${escapeHtml(h)}</li>`).join('')}</ul></div>`);
 const boxes=[];
 if(item.challenge)boxes.push({title:'Défi technique',text:item.challenge});
 if(item.result)boxes.push({title:'Résultat',text:item.result});
@@ -90,14 +84,12 @@ if(counter)counter.textContent=`${state.imageIndex+1} / ${images.length}`;
 document.querySelectorAll('#gallery-thumbs .gallery-thumb').forEach((th,i)=>th.classList.toggle('is-active',i===state.imageIndex));
 if(isLightboxOpen())syncLightbox();
 }
-
 function escapeHtml(str) {
 return String(str ?? '')
 .replace(/&/g, '&amp;')
 .replace(/</g, '&lt;')
 .replace(/>/g, '&gt;');
 }
-
 function escapeAttr(str) {
 return escapeHtml(str).replace(/"/g, '&quot;');
 }

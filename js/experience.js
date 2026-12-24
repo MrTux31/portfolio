@@ -1,15 +1,11 @@
-/* Section Expérience professionnelle — cartes épurées avec logos officiels Airbus & Thales */
 
 import { EXPERIENCES } from './data/experience.js';
 import { openDetailModal } from './modal.js';
-
 export function initExperience() {
 const grid = document.getElementById('experience-grid');
 if (!grid) return;
-
 grid.innerHTML = EXPERIENCES.map((exp, index) => {
 const isInteractive = exp.images.length > 0 || exp.highlights.length > 0;
-
 return `
 <article
 class="exp-card stagger-item${isInteractive ? ' is-interactive' : ''}"
@@ -36,11 +32,9 @@ Voir les détails &amp; captures
 </article>
 `;
 }).join('');
-
 grid.querySelectorAll('.exp-card.is-interactive').forEach((card) => {
 const idx = Number(card.dataset.expIndex);
 const open = () => openDetailModal(EXPERIENCES, idx);
-
 card.addEventListener('click', open);
 card.addEventListener('keydown', (event) => {
 if (event.key === 'Enter' || event.key === ' ') {

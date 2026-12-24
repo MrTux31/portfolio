@@ -1,7 +1,7 @@
 let tracked=[],rafId=null;
 const clamp01=v=>v<=0?0:v>=1?1:v,easeOutQuad=t=>1-(1-t)*(1-t);
 function getLayoutTop(el){let y=0,c=el;while(c){y+=c.offsetTop;c=c.offsetParent;}return y;}
-function cachePositions(){for(let i=0;i<tracked.length;i++){const e=tracked[i];if(e.el.isConnected)e.docTop=getLayoutTop(e.el);}}
+function cachePositions(){for(let i=0;i<tracked.length;i++){const e=tracked[i];if(e.el.isConnected)e.docTop=getLayoutTop(e.el)-(e.shift||0);}}
 function renderScrollFrames(){
 rafId=null;const vh=innerHeight||document.documentElement.clientHeight,sy=scrollY||pageYOffset||0,range=Math.max(vh*0.42,280);
 for(let i=0;i<tracked.length;i++){
@@ -55,8 +55,15 @@ renderScrollFrames();up();
 }
 export function refreshScrollPositions(){cachePositions();scheduleRender();}
 export function revealNewItems(container){
-if(!container)return;const items=Array.from(container.querySelectorAll('.stagger-item'));
+if(!container)return;const items=Array.from(container.querySelectorAll('.reveal,.stagger-item'));
+tracked=tracked.filter(t=>t.el.isConnected);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(el=>el.classList.add('is-visible'));return;}
-items.forEach(el=>{if(!tracked.some(t=>t.el===el))tracked.push({el,kind:'default',isHeader:false,docTop:getLayoutTop(el)});});
-cachePositions();scheduleRender();
+items.forEach(el=>{if(!tracked.some(t=>t.el===el))tracked.push({el,kind:'default',isHeader:el.classList.contains('section-header'),docTop:getLayoutTop(el)});});
+cachePositions();renderScrollFrames();
+}
+export function revealInView(container,keep){
+if(!container||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const vh=innerHeight||document.documentElement.clientHeight,sy=scrollY||pageYOffset||0,lim=sy+vh*1.12,target=sy+vh*0.94-Math.max(vh*0.42,280);let ch=false;
+container.querySelectorAll('.reveal,.stagger-item').forEach(el=>{const en=tracked.find(t=>t.el===el);if(!en||el.style.display==='none')return;const top=getLayoutTop(el);if(top<lim||(keep&&keep.has(el))){const s=Math.max(0,top-target);if(s>1){if(en.shift!==s){en.shift=s;ch=true;}}else if(en.shift){en.shift=0;ch=true;}}});
+if(ch){cachePositions();renderScrollFrames();}
 }
