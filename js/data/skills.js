@@ -17,8 +17,9 @@ export const SKILLS = [
 {name:'Qt',category:'Développement',icon:I('qt')},
 {name:'JavaFX',category:'Développement',icon:I('javafx')},
 {name:'Godot',category:'Développement',icon:I('godot')},
+
 {name:'Arduino',category:'Développement',icon:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 32c-4.6-7.8-9.5-12.5-17-12.5a12.5 12.5 0 0 0 0 25c7.5 0 12.4-4.7 17-12.5zm0 0c4.6-7.8 9.5-12.5 17-12.5a12.5 12.5 0 0 1 0 25c-7.5 0-12.4-4.7-17-12.5z' fill='none' stroke='%2300979D' stroke-width='4.4' stroke-linejoin='round'/%3E%3Cpath d='M10.5 32h9M15 27.5v9M44 32h10' fill='none' stroke='%2300979D' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E"},
-{name:'Blynk',category:'Développement',icon:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F3045'/%3E%3Cpath d='M20 15v34M20 15h7a8 8 0 0 1 0 16h-7M20 31h9a9 9 0 0 1 0 18h-9' fill='none' stroke='%2324C48E' stroke-width='6.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg fill='%23F2F5F5'%3E%3Ccircle cx='20' cy='15' r='3.2'/%3E%3Ccircle cx='20' cy='49' r='3.2'/%3E%3Ccircle cx='20' cy='31' r='3.2'/%3E%3Ccircle cx='35' cy='23' r='3.2'/%3E%3Ccircle cx='38' cy='40' r='3.2'/%3E%3C/g%3E%3C/svg%3E"},
+{name:'Blynk',category:'Développement', icon:I('blynk')},
 {name:'SQL',category:'Bases de données',icon:I('sql')},
 {name:'Oracle Database',category:'Bases de données',icon:I('oracle')},
 {name:'MariaDB',category:'Bases de données',icon:I('mariadb')},
@@ -45,7 +46,7 @@ export const SKILLS = [
 {name:'JUnit',category:'Outils et environnement',icon:I('junit')},
 {name:'Vitest',category:'Outils et environnement',icon:I('vitest')},
 {name:'Cypress',category:'Outils et environnement',icon:I('cypress')},
-{name:'MobaXterm',category:'Outils et environnement',icon:'https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/mobaxterm.webp',fallback:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='24' fill='%230d1826'/%3E%3Cpath d='M32 44l28 18-28 18z' fill='%23e8443a'/%3E%3Cpath d='M68 82h30' stroke='%239bd32e' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E"}
+{name:'MobaXterm',category:'Outils et environnement', icon:I('mobaxterm')}
 ];
 export const MARQUEE_TECHS = ['Python', 'Java', 'TypeScript', 'C++', 'Vue.js', 'Django', 'Qt', 'Docker', 'GitLab CI', 'Oracle Database', 'Neo4j', 'Godot', 'Linux', 'Git'];
 const S = (d) => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
