@@ -8,6 +8,7 @@ import { initProjects } from './projects.js';
 import { initSkills } from './skills.js';
 import { initTooltips } from './tooltip.js';
 import { initContact } from './contact.js';
+import { initBackToTop } from './backtotop.js';
 document.addEventListener('DOMContentLoaded', () => {
 initTheme();
 initModal();
@@ -21,6 +22,7 @@ initContact();
 initReveal();
 initNavigation();
 initCvButton();
+initBackToTop();
 });
 function initNavigation() {
 const menuBtn = document.getElementById('mobile-menu-btn');
@@ -44,20 +46,47 @@ const id = link.getAttribute('href')?.slice(1);
 return id ? document.getElementById(id) : null;
 })
 .filter(Boolean);
-if (!sections.length || !('IntersectionObserver' in window)) return;
-const observer = new IntersectionObserver(
-(entries) => {
-entries.forEach((entry) => {
-if (!entry.isIntersecting) return;
-const id = entry.target.id;
+if (!sections.length) return;
+const setActive = (id) => {
 links.forEach((link) => {
 link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
 });
+};
+// Onglet actif calculé d’après la position réelle de défilement :
+// haut de page = Accueil, bas de page = dernière section, sinon section sous la ligne de lecture.
+const spy = () => {
+const vh = window.innerHeight || document.documentElement.clientHeight;
+const y = window.scrollY || document.documentElement.scrollTop || 0;
+const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+let current = sections[0];
+if (y >= 40) {
+if (y + vh >= docH - 4) {
+current = sections[sections.length - 1];
+} else {
+const probe = vh * 0.38;
+sections.forEach((sec) => {
+if (sec.getBoundingClientRect().top <= probe) current = sec;
 });
-},
-{ rootMargin: '-30% 0px -55% 0px' }
-);
-sections.forEach((sec) => observer.observe(sec));
+}
+}
+setActive(current.id);
+};
+let spyQueued = false;
+const queueSpy = () => {
+if (spyQueued) return;
+spyQueued = true;
+requestAnimationFrame(() => {
+spyQueued = false;
+spy();
+});
+};
+addEventListener('scroll', queueSpy, { passive: true });
+addEventListener('resize', queueSpy, { passive: true });
+addEventListener('hashchange', queueSpy);
+links.forEach((link) => {
+link.addEventListener('click', () => setActive((link.getAttribute('href') || '').slice(1)));
+});
+spy();
 }
 function initCvButton() {
 // Lien natif <a href="assets/cv.pdf" download> : pas d'interception JS

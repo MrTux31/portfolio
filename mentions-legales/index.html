@@ -6,20 +6,20 @@
 <title>Mentions légales — Quentin Roma</title>
 <meta name="description" content="Mentions légales du portfolio de Quentin Roma : éditeur, hébergement, propriété intellectuelle, marques et logos, données personnelles." />
 <script>(function(){try{var s=localStorage.getItem('qr-portfolio-theme'),d=s==='dark'||s==='light'?s:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=d}catch(e){}})();</script>
-<link rel="stylesheet" href="/css/theme.css" />
-<link rel="stylesheet" href="/css/layout.css" />
-<link rel="stylesheet" href="/css/legal.css" />
+<link rel="stylesheet" href="../css/theme.css" />
+<link rel="stylesheet" href="../css/layout.css" />
+<link rel="stylesheet" href="../css/legal.css" />
 </head>
 <body class="legal-body">
 <a class="skip-link" href="#legal-content">Aller au contenu principal</a>
 <header class="site-header">
 <div class="container header-inner">
-<a class="brand" href="/" aria-label="Retour à l’accueil du portfolio">
-<span class="brand-mark" aria-hidden="true"><img src="/assets/images/logo-quentin.webp" alt="" /></span>
+<a class="brand" href="../" aria-label="Retour à l’accueil du portfolio">
+<span class="brand-mark" aria-hidden="true"><img src="../assets/images/logo-quentin.webp" alt="" /></span>
 <span>Quentin Roma</span>
 </a>
 <div class="header-actions">
-<a class="legal-back" href="/#accueil"><span aria-hidden="true">←</span> Retour<span class="legal-back-long"> au portfolio</span></a>
+<a class="legal-back" href="../#accueil"><span aria-hidden="true">←</span> Retour<span class="legal-back-long"> au portfolio</span></a>
 <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Passer en mode sombre" title="Mode sombre">
 <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
 <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>
@@ -96,14 +96,16 @@
 <div class="footer-links">
 <a href="https://github.com/MrTux31" target="_blank" rel="noopener noreferrer">GitHub</a>
 <a href="https://www.linkedin.com/in/quentin-roma-663b79365/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-<a href="/#accueil">Accueil</a>
-<a href="/mentions-legales/" aria-current="page">Mentions légales</a>
+<a href="../#accueil">Accueil</a>
+<a href="./" aria-current="page">Mentions légales</a>
 </div>
 </div>
 </footer>
 <script type="module">
-import { initTheme } from '/js/theme.js';
+import { initTheme } from '../js/theme.js';
+import { initBackToTop } from '../js/backtotop.js';
 initTheme();
+initBackToTop();
 </script>
 </body>
 </html>
