@@ -125,6 +125,7 @@ export function initBubbles() {
       nx: 1,
       ny: 0,
       ring: 0,
+      kick: 0,
     };
     const [lo, hi] = lane(b);
     b.x = rnd(lo, hi);
@@ -183,8 +184,12 @@ export function initBubbles() {
     for (let i = 0; i < bubbles.length; i++) {
       const b = bubbles[i];
       b.phase += dt * b.swaySpeed;
-      b.vy += (b.rise - b.vy) * Math.min(1, dt * 1.15);
-      b.vx *= Math.exp(-dt * 0.4);
+      // Pendant un rebond (kick), la vitesse acquise au choc persiste plus longtemps
+      // avant que la bulle ne reprenne sa vitesse de montée naturelle.
+      const recoil = b.kick > 0;
+      if (recoil) b.kick = Math.max(0, b.kick - dt);
+      b.vy += (b.rise - b.vy) * Math.min(1, dt * (recoil ? 0.4 : 1.15));
+      b.vx *= Math.exp(-dt * (recoil ? 0.7 : 0.4));
       b.x += (b.vx + Math.cos(b.phase) * b.sway) * dt;
       b.y += b.vy * dt;
       const [lo, hi] = lane(b);
@@ -197,7 +202,7 @@ export function initBubbles() {
         if (b.vx > 3) impact(b, 1, 0, clamp(b.vx / 9, 0.3, 1));
         b.vx = -Math.abs(b.vx) * 0.82 - rnd(3, 8);
       }
-      b.sq *= Math.exp(-dt * 7.5);
+      b.sq *= Math.exp(-dt * 5.5);
       if (b.ring > 0) b.ring = Math.max(0, b.ring - dt * 2.6);
       if (b.y + b.r < -6) {
         const side = b.side;
@@ -207,6 +212,8 @@ export function initBubbles() {
         b.vy = Math.min(b.vy, b.rise);
       }
     }
+    const REST = 0.95; // élasticité du rebond entre deux bulles
+    const KICK = 32; // vitesse relative minimale après un choc (px/s)
     for (let pass = 0; pass < 2; pass++) {
       for (let i = 0; i < bubbles.length; i++) {
         const a = bubbles[i];
@@ -251,20 +258,32 @@ export function initBubbles() {
               a.y += rem * wa;
               b.y -= rem * wb;
             }
+            dx = b.x - a.x;
+            dy = b.y - a.y;
+            d = Math.sqrt(dx * dx + dy * dy);
           }
           if (pass === 0) {
+            if (d > 0.001) {
+              nx = dx / d;
+              ny = dy / d;
+            }
             const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
             if (vn < 0) {
-              const imp = (-(1 + 0.82) * vn) / (1 / ma + 1 / mb);
+              // Impulsion : les deux bulles se repoussent le long de la normale,
+              // avec une vitesse de rebond minimale pour un vrai effet de choc.
+              const speed = -vn;
+              const target = Math.max(speed * REST, KICK);
+              const imp = (target + speed) / (1 / ma + 1 / mb);
               a.vx -= (imp * nx) / ma;
               a.vy -= (imp * ny) / ma;
               b.vx += (imp * nx) / mb;
               b.vy += (imp * ny) / mb;
-              const p = clamp(-vn / 16, 0, 1);
-              if (p > 0.12) {
-                impact(a, -nx, -ny, p);
-                impact(b, nx, ny, p);
-              }
+              const p = clamp(speed / 22, 0.25, 1);
+              const rec = 0.34 + 0.26 * p;
+              a.kick = Math.max(a.kick, rec);
+              b.kick = Math.max(b.kick, rec);
+              impact(a, -nx, -ny, p);
+              impact(b, nx, ny, p);
             }
           }
         }
@@ -448,8 +467,8 @@ export function initBubbles() {
       ctx.save();
       ctx.translate(b.x, y);
       if (b.sq > 0.02) {
-        const k = 1 - 0.16 * b.sq,
-          t = 1 + 0.1 * b.sq,
+        const k = 1 - 0.22 * b.sq,
+          t = 1 + 0.12 * b.sq,
           nx = b.nx,
           ny = b.ny;
         ctx.transform(
