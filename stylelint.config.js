@@ -10,5 +10,11 @@ export default {
     'keyframes-name-pattern': null,
     // Propriétés personnalisées du thème (--ease-spring, --mx…)
     'custom-property-pattern': null,
+    // Règles de mise en forme laissées à Prettier (évite les conflits linter / formateur)
+    'rule-empty-line-before': null,
+    'at-rule-empty-line-before': null,
+    'declaration-empty-line-before': null,
+    'comment-empty-line-before': null,
+    'custom-property-empty-line-before': null,
   },
 };

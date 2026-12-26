@@ -43,7 +43,7 @@
   0%,
   100% {
     transform: translate3d(0, 0, 0) scale(1);
-    border-radius: 48% 52% 62% 38%/56% 44% 56% 44%;
+    border-radius: 48% 52% 62% 38% / 56% 44%;
   }
   40% {
     transform: translate3d(-150px, -60px, 0) scale(1.24);
@@ -69,7 +69,7 @@
   0%,
   100% {
     transform: translate3d(0, 0, 0) scale(1);
-    border-radius: 45% 55% 50% 50%/55% 45% 55% 45%;
+    border-radius: 45% 55% 50% 50% / 55% 45%;
   }
   50% {
     transform: translate3d(-120px, 90px, 0) scale(1.2);
@@ -140,7 +140,7 @@
 .edu-timeline.is-visible .edu-line {
   transform: scaleX(1);
 }
-@media (max-width: 960px) {
+@media (width <= 960px) {
   .edu-line {
     transform-origin: top;
     transform: scaleY(0);
@@ -153,13 +153,13 @@
   0%,
   100% {
     box-shadow:
-      0 0 0 5px rgba(0, 228, 121, 0.34),
-      0 0 12px rgba(0, 228, 121, 0.5);
+      0 0 0 5px rgb(0 228 121 / 34%),
+      0 0 12px rgb(0 228 121 / 50%);
   }
   50% {
     box-shadow:
-      0 0 0 10px rgba(0, 228, 121, 0.12),
-      0 0 20px rgba(0, 228, 121, 0.75);
+      0 0 0 10px rgb(0 228 121 / 12%),
+      0 0 20px rgb(0 228 121 / 75%);
   }
 }
 .edu-timeline.is-visible .edu-node.is-active {
@@ -175,7 +175,7 @@
     transform: none;
   }
 }
-@media (max-width: 640px) {
+@media (width <= 640px) {
   .bento-main,
   .bento-wide,
   .bento-focus {
