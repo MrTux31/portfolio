@@ -9,6 +9,7 @@ import { initTooltips } from './tooltip.js';
 import { initContact } from './contact.js';
 import { initBackToTop } from './backtotop.js';
 import { initBubbles } from './bubbles.js';
+import { initBubbleFx } from './bubblefx.js';
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initModal();
@@ -23,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCvButton();
   initBackToTop();
   initBubbles();
+  initBubbleFx();
 });
 function initNavigation() {
   const menuBtn = document.getElementById('mobile-menu-btn');

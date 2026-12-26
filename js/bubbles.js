@@ -1,7 +1,13 @@
 export function initBubbles() {
   if (document.getElementById('ambient-bubbles')) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (reduced.matches) return;
+  // Bulles désactivées sur mobile (écran tactile ou petit écran) et si les animations sont réduites.
+  const mobile = matchMedia('(pointer: coarse), (width <= 640px)');
+  if (reduced.matches || mobile.matches) {
+    const t = document.getElementById('bubbles-toggle');
+    if (t) t.hidden = true;
+    return;
+  }
 
   const canvas = document.createElement('canvas');
   canvas.id = 'ambient-bubbles';

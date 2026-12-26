@@ -219,7 +219,7 @@ export const PROJECTS = [
       'VS Code',
     ],
     filterTags: ['Web', 'Bases de données'],
-    cover: 'assets/images/ecommerce-catalogue.webp',
+    cover: 'assets/images/ecommerce-produit.webp',
     images: [
       { src: 'assets/images/ecommerce-catalogue.webp', caption: 'Catalogue de produits' },
       { src: 'assets/images/ecommerce-produit.webp', caption: 'Page d’un produit' },

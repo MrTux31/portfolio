@@ -1,3 +1,5 @@
+import { playBubbleWipe } from './bubblefx.js';
+
 export function initBackToTop() {
   if (document.getElementById('back-to-top')) return;
   const btn = document.createElement('button');
@@ -58,22 +60,22 @@ export function initBackToTop() {
       return;
     }
     const mine = ++token;
-    const dur = Math.min(820, Math.max(460, start * 0.2));
+    const dur = Math.min(900, Math.max(520, start * 0.22));
+    // Défilement image par image en « instantané » : le CSS scroll-behavior: smooth ne vient plus
+    // perturber la position réelle, ce qui garde les bulles parfaitement synchronisées.
+    const jump = (y) => window.scrollTo({ top: y, behavior: 'instant' });
+    playBubbleWipe({ from: start, to: 0 });
     const t0 = performance.now();
-    // Accélération franche puis décélération douce, avec une légère ondulation en fin de course (effet vague).
-    const ease = (t) => {
-      const base = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      const wave = Math.sin(t * Math.PI * 4) * Math.sin(t * Math.PI) * (1 - t) * 0.05;
-      return Math.min(1, Math.max(0, base + wave));
-    };
+    // Départ immédiat puis décélération douce (les bulles apparaissent dès le début).
+    const ease = (t) => Math.sin((t * Math.PI) / 2);
     const step = (now) => {
       if (mine !== token) return;
       const t = Math.min(1, (now - t0) / dur);
-      window.scrollTo(0, Math.round(start * (1 - ease(t))));
+      jump(Math.round(start * (1 - ease(t))));
       if (t < 1) {
         requestAnimationFrame(step);
       } else {
-        window.scrollTo(0, 0);
+        jump(0);
         if (document.activeElement === btn) {
           const brand = document.querySelector('.brand');
           if (brand) brand.focus({ preventScroll: true });
