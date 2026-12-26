@@ -428,6 +428,60 @@ export const PROJECTS = [
     ],
     links: [],
   },
+  {
+    id: 'flopedt',
+    title: 'Contribution à un projet open source : FlopEDT',
+    subtitle:
+      'Contribution au projet open source FlopEDT, une application de gestion des emplois du temps : administration CRUD des attributs des salles, côté frontend en Vue.js et TypeScript.',
+    context: 'Projet BUT 2 · Équipe de 3 (projet open source FlopEDT)',
+    yearTag: 'BUT2',
+    categories: ['Web', 'TypeScript', 'Vue.js'],
+    summary:
+      'Intégration d’une fonctionnalité d’administration permettant de gérer les caractéristiques des salles de cours (capacité, vidéoprojecteur, nombre de prises, etc.) à travers un CRUD, en s’appuyant sur l’API backend existante.',
+    description:
+      'Contribution au projet open source FlopEDT, une application de gestion des emplois du temps. L’objectif était d’intégrer une fonctionnalité d’administration permettant de gérer les caractéristiques des salles de cours (capacité, vidéoprojecteur, nombre de prises, etc.) à travers un CRUD. Le travail portait exclusivement sur le frontend, en s’appuyant sur une API backend déjà existante.',
+    highlights: [
+      'Étude de l’application existante et prise en main de son architecture et de son organisation.',
+      'Analyse de l’API interne et compréhension de son fonctionnement pour exploiter les services backend existants.',
+      'Développement et intégration d’une interface CRUD permettant de consulter, créer, modifier et supprimer des attributs de salles.',
+      'Réalisation des interfaces de consultation, de création et de modification des attributs.',
+      'Modélisation des cas d’utilisation du CRUD à l’aide de diagrammes UML.',
+      'Mise en place de tests avec Vitest.',
+    ],
+    challenge:
+      'Intervenir dans une base de code existante et complexe, développée par plusieurs contributeurs. Il a fallu comprendre l’architecture du projet, identifier les bons emplacements pour intégrer notre code. Nous devions également exploiter l’API interne, respecter les conventions de développement ainsi que les règles de contribution imposées par le projet. L’enjeu était d’intégrer notre fonctionnalité de manière cohérente avec l’existant.',
+    result: '',
+    organization: '',
+    technologies: ['Vue.js', 'TypeScript', 'HTML', 'CSS', 'Vitest', 'Docker', 'UML', 'VS Code'],
+    filterTags: ['Web'],
+    cover: 'assets/images/flopedt-liste-attributs.png',
+    images: [
+      {
+        src: 'assets/images/flopedt-liste-attributs.png',
+        caption:
+          'Page permettant de visualiser la liste des attributs des salles, avec les actions pour les modifier ou les supprimer et le bouton pour en ajouter un.',
+      },
+      {
+        src: 'assets/images/flopedt-creation-attribut.png',
+        caption: 'Fenêtre permettant la création d’un attribut.',
+      },
+      {
+        src: 'assets/images/flopedt-maj-attribut.png',
+        caption: 'Fenêtre permettant de mettre à jour un attribut.',
+      },
+      {
+        src: 'assets/images/flopedt-uml-cas-utilisation.png',
+        caption:
+          'Diagramme UML représentant les cas d’utilisation du CRUD de gestion des attributs.',
+      },
+    ],
+    links: [
+      {
+        label: 'Code source (Framagit)',
+        url: 'https://framagit.org/MrTux31/FlOpEDT',
+      },
+    ],
+  },
 ];
 export const PROJECT_FILTERS = [
   'Tous',
