@@ -302,9 +302,9 @@ export const PROJECTS = [
   },
   {
     id: 'bdd-damart',
-    title: 'Base de données DAMART',
+    title: "Conception d'une base de données",
     subtitle:
-      'Base de données des bons de commande DAMART : modélisation UML et implémentation sous Oracle SQL.',
+      'Base de données des bons de commande de la boutique DAMART : modélisation UML et implémentation sous Oracle SQL.',
     context: 'Projet BUT 1',
     yearTag: 'BUT1',
     categories: ['SQL & BDD'],

@@ -18,6 +18,7 @@
   --surface-glass: rgb(255 255 255 / 88%);
   --border: #dce6eb;
   --border-strong: #c1d2d9;
+  --icon-ring: rgb(0 107 143 / 42%);
   --text: #0d232b;
   --text-secondary: #33515c;
   --text-muted: #5f7982;
@@ -69,6 +70,7 @@
   --surface-glass: rgb(16 32 42 / 82%);
   --border: #25485a;
   --border-strong: #326078;
+  --icon-ring: rgb(0 129 179 / 14%);
   --text: #f2fbf9;
   --text-secondary: #cbe2e6;
   --text-muted: #8fb4bd;
