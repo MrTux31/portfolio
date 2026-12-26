@@ -14,7 +14,9 @@ export function initBubbles() {
   const toggleBtn = document.getElementById('bubbles-toggle');
   const PREF_KEY = 'qr-portfolio-bubbles';
   let enabled = true;
-  try { enabled = localStorage.getItem(PREF_KEY) !== 'off'; } catch (e) {}
+  try {
+    enabled = localStorage.getItem(PREF_KEY) !== 'off';
+  } catch (e) {}
   function syncToggle() {
     if (!toggleBtn) return;
     toggleBtn.hidden = RMAX < 22;
@@ -24,7 +26,9 @@ export function initBubbles() {
     toggleBtn.title = label;
   }
 
-  const TAU = Math.PI * 2, R = 54, SPRITE = 128;
+  const TAU = Math.PI * 2,
+    R = 54,
+    SPRITE = 128;
   const rnd = (a, b) => a + Math.random() * (b - a);
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const PALETTES = {
@@ -35,20 +39,27 @@ export function initBubbles() {
   function makeSprite(rgb, dark) {
     const s = document.createElement('canvas');
     s.width = s.height = SPRITE;
-    const x = s.getContext('2d'), c = SPRITE / 2;
-    const g = x.createRadialGradient(c - R * .3, c - R * .35, R * .06, c, c, R);
-    g.addColorStop(0, `rgba(255,255,255,${dark ? .15 : .46})`);
-    g.addColorStop(.34, `rgba(${rgb},${dark ? .09 : .045})`);
-    g.addColorStop(.76, `rgba(${rgb},${dark ? .08 : .045})`);
-    g.addColorStop(.9, `rgba(${rgb},${dark ? .44 : .34})`);
+    const x = s.getContext('2d'),
+      c = SPRITE / 2;
+    const g = x.createRadialGradient(c - R * 0.3, c - R * 0.35, R * 0.06, c, c, R);
+    g.addColorStop(0, `rgba(255,255,255,${dark ? 0.15 : 0.46})`);
+    g.addColorStop(0.34, `rgba(${rgb},${dark ? 0.09 : 0.045})`);
+    g.addColorStop(0.76, `rgba(${rgb},${dark ? 0.08 : 0.045})`);
+    g.addColorStop(0.9, `rgba(${rgb},${dark ? 0.44 : 0.34})`);
     g.addColorStop(1, `rgba(${rgb},0)`);
     x.fillStyle = g;
-    x.beginPath(); x.arc(c, c, R, 0, TAU); x.fill();
+    x.beginPath();
+    x.arc(c, c, R, 0, TAU);
+    x.fill();
     x.lineWidth = 2.1;
-    x.strokeStyle = `rgba(${rgb},${dark ? .5 : .42})`;
-    x.beginPath(); x.arc(c, c, R - 2.4, 0, TAU); x.stroke();
-    x.fillStyle = `rgba(255,255,255,${dark ? .6 : .85})`;
-    x.beginPath(); x.ellipse(c - R * .36, c - R * .42, R * .2, R * .11, -.7, 0, TAU); x.fill();
+    x.strokeStyle = `rgba(${rgb},${dark ? 0.5 : 0.42})`;
+    x.beginPath();
+    x.arc(c, c, R - 2.4, 0, TAU);
+    x.stroke();
+    x.fillStyle = `rgba(255,255,255,${dark ? 0.6 : 0.85})`;
+    x.beginPath();
+    x.ellipse(c - R * 0.36, c - R * 0.42, R * 0.2, R * 0.11, -0.7, 0, TAU);
+    x.fill();
     return s;
   }
   const sprites = { light: [], dark: [] };
@@ -56,14 +67,24 @@ export function initBubbles() {
   function getSprites() {
     const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
     if (theme !== spritesTheme) {
-      if (!sprites[theme].length) sprites[theme] = PALETTES[theme].map((rgb) => makeSprite(rgb, theme === 'dark'));
+      if (!sprites[theme].length)
+        sprites[theme] = PALETTES[theme].map((rgb) => makeSprite(rgb, theme === 'dark'));
       spritesTheme = theme;
     }
     return sprites[theme];
   }
 
-  let W = 0, H = 0, G = 0, RMAX = 0, DOC = 0, geoKey = '';
-  let bubbles = [], drops = [], raf = 0, last = 0, running = false;
+  let W = 0,
+    H = 0,
+    G = 0,
+    RMAX = 0,
+    DOC = 0,
+    geoKey = '';
+  let bubbles = [],
+    drops = [],
+    raf = 0,
+    last = 0,
+    running = false;
 
   function measureGutter() {
     const ref = document.querySelector('.site-header .container');
@@ -80,10 +101,11 @@ export function initBubbles() {
   }
 
   function makeBubble(side, fromBottom) {
-    const r = rnd(RMAX * .55, RMAX);
-    const rise = -rnd(21, 41) * (r > RMAX * .78 ? .84 : 1);
+    const r = rnd(RMAX * 0.55, RMAX);
+    const rise = -rnd(21, 41) * (r > RMAX * 0.78 ? 0.84 : 1);
     const b = {
-      side, r,
+      side,
+      r,
       x: 0,
       y: fromBottom ? DOC + r + rnd(4, 120) : rnd(r * 2, Math.max(r * 2 + 1, DOC - r * 2)),
       vx: rnd(-5, 5),
@@ -91,10 +113,13 @@ export function initBubbles() {
       rise,
       sway: rnd(4, 9),
       phase: rnd(0, TAU),
-      swaySpeed: rnd(.34, .66),
+      swaySpeed: rnd(0.34, 0.66),
       k: (Math.random() * 3) | 0,
-      a: rnd(.58, .95),
-      sq: 0, nx: 1, ny: 0, ring: 0,
+      a: rnd(0.58, 0.95),
+      sq: 0,
+      nx: 1,
+      ny: 0,
+      ring: 0,
     };
     const [lo, hi] = lane(b);
     b.x = rnd(lo, hi);
@@ -108,7 +133,10 @@ export function initBubbles() {
       if (mine.length > perSide) {
         let remove = mine.length - perSide;
         for (let i = bubbles.length - 1; i >= 0 && remove > 0; i--) {
-          if (bubbles[i].side === side) { bubbles.splice(i, 1); remove--; }
+          if (bubbles[i].side === side) {
+            bubbles.splice(i, 1);
+            remove--;
+          }
         }
       } else {
         for (let i = mine.length; i < perSide; i++) bubbles.push(makeBubble(side, false));
@@ -141,7 +169,10 @@ export function initBubbles() {
       syncCount();
       return;
     }
-    if (!bubbles.length && RMAX >= 22) { syncCount(); return; }
+    if (!bubbles.length && RMAX >= 22) {
+      syncCount();
+      return;
+    }
     bubbles.forEach((b) => {
       if (b.r > RMAX) b.r = RMAX;
       if (b.y - b.r > DOC + 130) b.y = rnd(b.r * 2, Math.max(b.r * 2 + 1, DOC - b.r * 2));
@@ -154,19 +185,27 @@ export function initBubbles() {
       const b = bubbles[i];
       b.phase += dt * b.swaySpeed;
       b.vy += (b.rise - b.vy) * Math.min(1, dt * 1.15);
-      b.vx *= Math.exp(-dt * .4);
+      b.vx *= Math.exp(-dt * 0.4);
       b.x += (b.vx + Math.cos(b.phase) * b.sway) * dt;
       b.y += b.vy * dt;
       const [lo, hi] = lane(b);
-      if (b.x < lo) { b.x = lo; if (b.vx < -3) impact(b, -1, 0, clamp(-b.vx / 9, .3, 1)); b.vx = Math.abs(b.vx) * .82 + rnd(3, 8); }
-      else if (b.x > hi) { b.x = hi; if (b.vx > 3) impact(b, 1, 0, clamp(b.vx / 9, .3, 1)); b.vx = -Math.abs(b.vx) * .82 - rnd(3, 8); }
+      if (b.x < lo) {
+        b.x = lo;
+        if (b.vx < -3) impact(b, -1, 0, clamp(-b.vx / 9, 0.3, 1));
+        b.vx = Math.abs(b.vx) * 0.82 + rnd(3, 8);
+      } else if (b.x > hi) {
+        b.x = hi;
+        if (b.vx > 3) impact(b, 1, 0, clamp(b.vx / 9, 0.3, 1));
+        b.vx = -Math.abs(b.vx) * 0.82 - rnd(3, 8);
+      }
       b.sq *= Math.exp(-dt * 7.5);
       if (b.ring > 0) b.ring = Math.max(0, b.ring - dt * 2.6);
       if (b.y + b.r < -6) {
         const side = b.side;
         bubbles[i] = makeBubble(side, true);
       } else if (b.y - b.r > DOC + 170) {
-        b.y = DOC + b.r + 170; b.vy = Math.min(b.vy, b.rise);
+        b.y = DOC + b.r + 170;
+        b.vy = Math.min(b.vy, b.rise);
       }
     }
     for (let pass = 0; pass < 2; pass++) {
@@ -175,30 +214,58 @@ export function initBubbles() {
         for (let j = i + 1; j < bubbles.length; j++) {
           const b = bubbles[j];
           if (a.side !== b.side) continue;
-          let dx = b.x - a.x, dy = b.y - a.y, min = a.r + b.r + .6;
+          let dx = b.x - a.x,
+            dy = b.y - a.y,
+            min = a.r + b.r + 0.6;
           let d2 = dx * dx + dy * dy;
           if (d2 >= min * min) continue;
-          let d = Math.sqrt(d2), nx = 0, ny = 1;
-          if (d > .001) { nx = dx / d; ny = dy / d; } else d = 0;
-          const overlap = min - d, ma = a.r * a.r, mb = b.r * b.r, tm = ma + mb, wa = mb / tm, wb = ma / tm;
-          a.x -= nx * overlap * wa; a.y -= ny * overlap * wa;
-          b.x += nx * overlap * wb; b.y += ny * overlap * wb;
-          const la = lane(a), lb = lane(b);
-          a.x = clamp(a.x, la[0], la[1]); b.x = clamp(b.x, lb[0], lb[1]);
-          dx = b.x - a.x; dy = b.y - a.y; d = Math.sqrt(dx * dx + dy * dy);
+          let d = Math.sqrt(d2),
+            nx = 0,
+            ny = 1;
+          if (d > 0.001) {
+            nx = dx / d;
+            ny = dy / d;
+          } else d = 0;
+          const overlap = min - d,
+            ma = a.r * a.r,
+            mb = b.r * b.r,
+            tm = ma + mb,
+            wa = mb / tm,
+            wb = ma / tm;
+          a.x -= nx * overlap * wa;
+          a.y -= ny * overlap * wa;
+          b.x += nx * overlap * wb;
+          b.y += ny * overlap * wb;
+          const la = lane(a),
+            lb = lane(b);
+          a.x = clamp(a.x, la[0], la[1]);
+          b.x = clamp(b.x, lb[0], lb[1]);
+          dx = b.x - a.x;
+          dy = b.y - a.y;
+          d = Math.sqrt(dx * dx + dy * dy);
           if (d < min) {
-            const rem = min - d + .2;
-            if (a.y <= b.y) { a.y -= rem * wa; b.y += rem * wb; }
-            else { a.y += rem * wa; b.y -= rem * wb; }
+            const rem = min - d + 0.2;
+            if (a.y <= b.y) {
+              a.y -= rem * wa;
+              b.y += rem * wb;
+            } else {
+              a.y += rem * wa;
+              b.y -= rem * wb;
+            }
           }
           if (pass === 0) {
             const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
             if (vn < 0) {
-              const imp = -(1 + .82) * vn / (1 / ma + 1 / mb);
-              a.vx -= imp * nx / ma; a.vy -= imp * ny / ma;
-              b.vx += imp * nx / mb; b.vy += imp * ny / mb;
+              const imp = (-(1 + 0.82) * vn) / (1 / ma + 1 / mb);
+              a.vx -= (imp * nx) / ma;
+              a.vy -= (imp * ny) / ma;
+              b.vx += (imp * nx) / mb;
+              b.vy += (imp * ny) / mb;
               const p = clamp(-vn / 16, 0, 1);
-              if (p > .12) { impact(a, -nx, -ny, p); impact(b, nx, ny, p); }
+              if (p > 0.12) {
+                impact(a, -nx, -ny, p);
+                impact(b, nx, ny, p);
+              }
             }
           }
         }
@@ -210,8 +277,10 @@ export function initBubbles() {
         d.life -= dt * 2.3;
       } else {
         const damp = Math.exp(-dt * 2.4);
-        d.vx *= damp; d.vy *= damp;
-        d.x += d.vx * dt; d.y += (d.vy - 18) * dt;
+        d.vx *= damp;
+        d.vy *= damp;
+        d.x += d.vx * dt;
+        d.y += (d.vy - 18) * dt;
         d.life -= dt * d.decay;
       }
       if (d.life <= 0) drops.splice(i, 1);
@@ -219,7 +288,125 @@ export function initBubbles() {
   }
 
   function impact(b, nx, ny, p) {
-    if (p >= b.sq) { b.sq = p; b.nx = nx; b.ny = ny; b.ring = Math.max(b.ring, p); }
+    if (p >= b.sq) {
+      b.sq = p;
+      b.nx = nx;
+      b.ny = ny;
+      b.ring = Math.max(b.ring, p);
+    }
+  }
+
+  // --- Son des bulles : entièrement synthétisé (Web Audio), aucun fichier audio ---
+  let audio = null,
+    lastPopSound = -1;
+  function ensureAudio() {
+    if (audio) return audio;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      const actx = new AC();
+      const master = actx.createGain();
+      master.gain.value = 0.5;
+      master.connect(actx.destination);
+      const noise = actx.createBuffer(
+        1,
+        Math.max(1, Math.floor(actx.sampleRate * 0.05)),
+        actx.sampleRate,
+      );
+      const data = noise.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      audio = { actx, master, noise };
+    } catch (e) {
+      audio = null;
+    }
+    return audio;
+  }
+
+  function playPop(b) {
+    const a = ensureAudio();
+    if (!a) return;
+    const { actx, master, noise } = a;
+    if (actx.state === 'suspended') actx.resume().catch(() => {});
+    const t = actx.currentTime + 0.002;
+    if (lastPopSound >= 0 && t - lastPopSound < 0.028) return;
+    lastPopSound = t;
+
+    const size = clamp(b.r / RMAX, 0, 1); // 0 = petite bulle, 1 = grosse
+    const base = rnd(640, 800) * (1.28 - size * 0.5) * rnd(0.95, 1.06);
+    const peak = base * rnd(1.9, 2.3); // montée rapide = "bloop"
+    const dur = rnd(0.095, 0.125) * (1.12 - size * 0.24);
+    const vol = (0.62 + size * 0.22) * rnd(0.86, 1);
+
+    const out = actx.createGain();
+    out.gain.value = vol;
+    if (actx.createStereoPanner) {
+      const pan = actx.createStereoPanner();
+      pan.pan.value = clamp((b.x / Math.max(1, W)) * 2 - 1, -1, 1) * 0.6;
+      out.connect(pan).connect(master);
+    } else {
+      out.connect(master);
+    }
+
+    // 1) Le "pop" principal : sinus dont la hauteur monte vite puis retombe
+    const osc = actx.createOscillator(),
+      og = actx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(base, t);
+    osc.frequency.exponentialRampToValueAtTime(peak, t + dur * 0.55);
+    osc.frequency.exponentialRampToValueAtTime(peak * 0.88, t + dur);
+    og.gain.setValueAtTime(0.0001, t);
+    og.gain.exponentialRampToValueAtTime(0.85, t + 0.006);
+    og.gain.exponentialRampToValueAtTime(0.0001, t + dur * 1.55);
+    osc.connect(og).connect(out);
+    osc.start(t);
+    osc.stop(t + dur * 1.6);
+
+    // 2) Le corps, une octave en dessous, pour arrondir le son
+    const body = actx.createOscillator(),
+      bg = actx.createGain();
+    body.type = 'sine';
+    body.frequency.setValueAtTime(base * 0.5, t);
+    body.frequency.exponentialRampToValueAtTime(peak * 0.5, t + dur * 0.6);
+    bg.gain.setValueAtTime(0.0001, t);
+    bg.gain.exponentialRampToValueAtTime(0.32, t + 0.008);
+    bg.gain.exponentialRampToValueAtTime(0.0001, t + dur * 1.05);
+    body.connect(bg).connect(out);
+    body.start(t);
+    body.stop(t + dur * 1.1);
+
+    // 3) Le petit claquement de la membrane : bruit filtré très bref
+    const src = actx.createBufferSource(),
+      bp = actx.createBiquadFilter(),
+      ng = actx.createGain();
+    src.buffer = noise;
+    bp.type = 'bandpass';
+    bp.frequency.value = clamp(peak * 2.4, 1400, 4200);
+    bp.Q.value = 1.1;
+    ng.gain.setValueAtTime(0.0001, t);
+    ng.gain.exponentialRampToValueAtTime(0.5, t + 0.003);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t + rnd(0.03, 0.045));
+    src.connect(bp).connect(ng).connect(out);
+    src.start(t);
+    src.stop(t + 0.06);
+
+    // 4) Une petite étincelle aiguë pour la brillance
+    const spark = actx.createOscillator(),
+      sg = actx.createGain();
+    spark.type = 'triangle';
+    spark.frequency.setValueAtTime(peak * 1.5, t + 0.012);
+    spark.frequency.exponentialRampToValueAtTime(peak * 2.1, t + 0.07);
+    sg.gain.setValueAtTime(0.0001, t + 0.012);
+    sg.gain.exponentialRampToValueAtTime(0.1, t + 0.022);
+    sg.gain.exponentialRampToValueAtTime(0.0001, t + 0.085);
+    spark.connect(sg).connect(out);
+    spark.start(t + 0.012);
+    spark.stop(t + 0.1);
+
+    osc.onended = () => {
+      try {
+        out.disconnect();
+      } catch (e) {}
+    };
   }
 
   function pop(i) {
@@ -227,11 +414,18 @@ export function initBubbles() {
     drops.push({ x: b.x, y: b.y, vx: 0, vy: 0, r: b.r, k: b.k, life: 1, ring: true });
     const n = 6 + Math.round((b.r / RMAX) * 4);
     for (let j = 0; j < n; j++) {
-      const a = rnd(0, TAU), sp = rnd(45, 165);
+      const a = rnd(0, TAU),
+        sp = rnd(45, 165);
       drops.push({
-        x: b.x + Math.cos(a) * b.r * .55, y: b.y + Math.sin(a) * b.r * .55,
-        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - rnd(8, 46),
-        r: rnd(2, 5.5), k: (Math.random() * 3) | 0, life: 1, decay: rnd(1.4, 2.3), ring: false,
+        x: b.x + Math.cos(a) * b.r * 0.55,
+        y: b.y + Math.sin(a) * b.r * 0.55,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - rnd(8, 46),
+        r: rnd(2, 5.5),
+        k: (Math.random() * 3) | 0,
+        life: 1,
+        decay: rnd(1.4, 2.3),
+        ring: false,
       });
     }
     if (drops.length > 90) drops.splice(0, drops.length - 90);
@@ -250,17 +444,27 @@ export function initBubbles() {
       const fadeIn = clamp((DOC - b.y + b.r) / 220, 0, 1);
       const fadeOut = clamp((b.y + b.r) / 300, 0, 1);
       const alpha = b.a * fadeIn * fadeOut;
-      if (alpha <= .01) continue;
-      const s = b.r / R * SPRITE;
+      if (alpha <= 0.01) continue;
+      const s = (b.r / R) * SPRITE;
       ctx.save();
       ctx.translate(b.x, y);
-      if (b.sq > .02) {
-        const k = 1 - .16 * b.sq, t = 1 + .1 * b.sq, nx = b.nx, ny = b.ny;
-        ctx.transform(k * nx * nx + t * ny * ny, (k - t) * nx * ny, (k - t) * nx * ny, k * ny * ny + t * nx * nx, 0, 0);
+      if (b.sq > 0.02) {
+        const k = 1 - 0.16 * b.sq,
+          t = 1 + 0.1 * b.sq,
+          nx = b.nx,
+          ny = b.ny;
+        ctx.transform(
+          k * nx * nx + t * ny * ny,
+          (k - t) * nx * ny,
+          (k - t) * nx * ny,
+          k * ny * ny + t * nx * nx,
+          0,
+          0,
+        );
       }
-      if (b.ring > .02) {
-        const rs = s * (1 + .22 * (1 - b.ring));
-        ctx.globalAlpha = alpha * b.ring * .5;
+      if (b.ring > 0.02) {
+        const rs = s * (1 + 0.22 * (1 - b.ring));
+        ctx.globalAlpha = alpha * b.ring * 0.5;
         ctx.drawImage(spr[b.k], -rs / 2, -rs / 2, rs, rs);
       }
       ctx.globalAlpha = alpha;
@@ -268,11 +472,12 @@ export function initBubbles() {
       ctx.restore();
     }
     for (let i = 0; i < drops.length; i++) {
-      const d = drops[i], yy = d.y - sy;
+      const d = drops[i],
+        yy = d.y - sy;
       if (yy + d.r * 2.6 < 0 || yy - d.r * 2.6 > H) continue;
       const rr = d.ring ? d.r * (1 + 1.15 * (1 - d.life)) : d.r;
-      const ds = rr / R * SPRITE;
-      ctx.globalAlpha = d.ring ? d.life * d.life * .6 : Math.min(1, d.life * 1.5) * .9;
+      const ds = (rr / R) * SPRITE;
+      ctx.globalAlpha = d.ring ? d.life * d.life * 0.6 : Math.min(1, d.life * 1.5) * 0.9;
       ctx.drawImage(spr[d.k], d.x - ds / 2, yy - ds / 2, ds, ds);
     }
     ctx.globalAlpha = 1;
@@ -280,7 +485,7 @@ export function initBubbles() {
 
   function frame(now) {
     if (!running) return;
-    const dt = Math.min(.04, Math.max(0, (now - last) / 1000));
+    const dt = Math.min(0.04, Math.max(0, (now - last) / 1000));
     last = now;
     step(dt);
     draw();
@@ -299,7 +504,9 @@ export function initBubbles() {
   }
   function setEnabled(v) {
     enabled = !!v;
-    try { localStorage.setItem(PREF_KEY, enabled ? 'on' : 'off'); } catch (e) {}
+    try {
+      localStorage.setItem(PREF_KEY, enabled ? 'on' : 'off');
+    } catch (e) {}
     syncToggle();
     if (enabled) {
       if (reduced.matches) return;
@@ -316,17 +523,35 @@ export function initBubbles() {
   if (toggleBtn) toggleBtn.addEventListener('click', () => setEnabled(!enabled));
 
   fit();
-  if (enabled) { draw(); start(); } else canvas.style.display = 'none';
-  addEventListener('pointerdown', (e) => {
-    if (!enabled || (e.button !== undefined && e.button !== 0) || !bubbles.length) return;
-    const t = e.target;
-    if (t && t.closest && t.closest('a,button,input,textarea,select,label,summary,[role="button"]')) return;
-    const sy = window.scrollY || document.documentElement.scrollTop || 0;
-    for (let i = bubbles.length - 1; i >= 0; i--) {
-      const b = bubbles[i], dx = e.clientX - b.x, dy = e.clientY - (b.y - sy);
-      if (dx * dx + dy * dy <= b.r * b.r) { pop(i); return; }
-    }
-  }, { passive: true });
+  if (enabled) {
+    draw();
+    start();
+  } else canvas.style.display = 'none';
+  addEventListener(
+    'pointerdown',
+    (e) => {
+      if (!enabled || (e.button !== undefined && e.button !== 0) || !bubbles.length) return;
+      const t = e.target;
+      if (
+        t &&
+        t.closest &&
+        t.closest('a,button,input,textarea,select,label,summary,[role="button"]')
+      )
+        return;
+      const sy = window.scrollY || document.documentElement.scrollTop || 0;
+      for (let i = bubbles.length - 1; i >= 0; i--) {
+        const b = bubbles[i],
+          dx = e.clientX - b.x,
+          dy = e.clientY - (b.y - sy);
+        if (dx * dx + dy * dy <= b.r * b.r) {
+          playPop(b);
+          pop(i);
+          return;
+        }
+      }
+    },
+    { passive: true },
+  );
   let pending = 0;
   const scheduleFit = () => {
     if (pending) return;
@@ -337,7 +562,11 @@ export function initBubbles() {
     });
   };
   addEventListener('resize', scheduleFit, { passive: true });
-  if (typeof ResizeObserver !== 'undefined') { const ro = new ResizeObserver(scheduleFit); ro.observe(document.body); ro.observe(document.documentElement); }
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(scheduleFit);
+    ro.observe(document.body);
+    ro.observe(document.documentElement);
+  }
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
   const onPref = () => {
     if (reduced.matches) {

@@ -6,7 +6,8 @@ export function initBackToTop() {
   btn.className = 'back-to-top';
   btn.setAttribute('aria-label', 'Remonter en haut de la page');
   btn.title = 'Remonter en haut';
-  btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5.5 11.5L12 5l6.5 6.5"/></svg>';
+  btn.innerHTML =
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5.5 11.5L12 5l6.5 6.5"/></svg>';
   document.body.appendChild(btn);
 
   let ticking = false;
@@ -18,14 +19,19 @@ export function initBackToTop() {
     ticking = false;
   };
   const requestToggle = () => {
-    if (!ticking) { ticking = true; requestAnimationFrame(toggle); }
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(toggle);
+    }
   };
   addEventListener('scroll', requestToggle, { passive: true });
   addEventListener('resize', requestToggle, { passive: true });
   toggle();
 
   let token = 0;
-  const cancel = () => { token += 1; };
+  const cancel = () => {
+    token += 1;
+  };
   addEventListener('wheel', cancel, { passive: true });
   addEventListener('touchstart', cancel, { passive: true });
 
@@ -47,7 +53,10 @@ export function initBackToTop() {
     const start = window.scrollY || document.documentElement.scrollTop || 0;
     if (start <= 0) return;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) { window.scrollTo(0, 0); return; }
+    if (reduce) {
+      window.scrollTo(0, 0);
+      return;
+    }
     const mine = ++token;
     const dur = Math.min(820, Math.max(460, start * 0.2));
     const t0 = performance.now();
