@@ -342,6 +342,72 @@ export const PROJECTS = [
     ],
     links: [],
   },
+  {
+    id: 'recueil-besoins-client',
+    title: 'Recueil de besoins d’un client réel',
+    subtitle:
+      'Conception d’une plateforme web de jeu de rôle asynchrone assistée par IA pour l’auteur de jeux de rôle Fibre Tigre.',
+    context: 'Projet BUT 1 · Équipe de 3 (client Fibre Tigre)',
+    yearTag: 'BUT1',
+    categories: ['Gestion de projet'],
+    summary:
+      'Recueil et analyse des besoins d’un client réel, puis conception d’une solution de plateforme web de jeu de rôle asynchrone intégrant une assistance par intelligence artificielle.',
+    description:
+      'Projet universitaire consistant à identifier un client réel, comprendre ses besoins et concevoir une solution adaptée, sans réaliser son développement. Nous avons travaillé avec Fibre Tigre, auteur de jeux de rôle, autour de la conception d’une plateforme web de jeu de rôle asynchrone intégrant une assistance par intelligence artificielle.',
+    highlights: [
+      'Recueil et analyse des besoins du client à travers un entretien, puis formalisation des attentes et des contraintes.',
+      'Rédaction de cas d’utilisation (Use Cases) décrivant les interactions entre joueurs, maîtres du jeu et système.',
+      'Conception de parcours utilisateurs (User Flows) pour les principales fonctionnalités : création d’une partie, participation à une aventure et gestion des sessions.',
+      'Réalisation de personae et de maquettes d’interfaces pour les joueurs et les maîtres du jeu.',
+      'Proposition d’un système basé sur un modèle de langage (LLM) pour préparer des réponses narratives aux actions des joueurs.',
+      'Rédaction d’un dossier de synthèse présentant les besoins recueillis et la solution proposée (avec les use cases, user flows…), accompagné d’une vidéo de présentation du projet destinée au client.',
+    ],
+    challenge:
+      'Concevoir une assistance par IA capable d’alléger le travail des maîtres du jeu sans leur retirer le contrôle de l’expérience narrative. Le système proposé leur permet de vérifier, modifier et valider chaque réponse générée avant son envoi.',
+    result: '',
+    organization:
+      'Projet réalisé en équipe de 3 sur 6 semaines, avec une répartition des livrables et un suivi des tâches à l’aide d’un diagramme de Gantt. Échanges avec le client par e-mail et visioconférence, et collaboration via Discord et Google Docs.',
+    technologies: [
+      'StarUML',
+      'Mockplus',
+      'Canva',
+      'Paint',
+      'Google Docs',
+      'Audacity',
+      'UML',
+      'LLM',
+    ],
+    filterTags: ['Gestion de projet'],
+    cover: 'assets/images/weboroles-maquette-jeu.webp',
+    images: [
+      {
+        src: 'assets/images/weboroles-maquette-jeu.webp',
+        caption:
+          'Maquette réalisée représentant la page de jeu d’un joueur : fiche et inventaire du personnage, échanges avec le maître du jeu et chat hors jeu.',
+      },
+      {
+        src: 'assets/images/weboroles-userflow.png',
+        caption:
+          'User flow réalisé représentant le déroulement d’un tour de jeu : connexion, vérification de l’abonnement, actions du joueur et réponses du maître du jeu.',
+      },
+      {
+        src: 'assets/images/weboroles-persona.webp',
+        caption:
+          'Persona réalisé représentant Mathieu, 28 ans, développeur informatique et joueur de jeu de rôle.',
+      },
+      {
+        src: 'assets/images/weboroles-use-case-creation-session.webp',
+        caption:
+          'Cas d’utilisation réalisé représentant la création d’une session de jeu, avec le joueur et le maître du jeu.',
+      },
+      {
+        src: 'assets/images/weboroles-user-stories.webp',
+        caption:
+          'User stories réalisées pour le maître du jeu, le joueur en groupe et le joueur seul.',
+      },
+    ],
+    links: [],
+  },
 ];
 export const PROJECT_FILTERS = [
   'Tous',
@@ -349,5 +415,6 @@ export const PROJECT_FILTERS = [
   'Applications de bureau',
   'Bases de données',
   'Embarqué & IoT',
+  'Gestion de projet',
   'Jeu vidéo',
 ];
