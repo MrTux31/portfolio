@@ -224,26 +224,25 @@ export function revealInView(container, keep) {
     sy = scrollY || pageYOffset || 0,
     lim = sy + vh * 1.12,
     target = sy + vh * 0.94 - Math.max(vh * 0.42, 280);
-  let ch = false;
   container.querySelectorAll('.reveal,.stagger-item').forEach((el) => {
     const en = tracked.find((t) => t.el === el);
-    if (!en || el.style.display === 'none') return;
-    const top = getLayoutTop(el);
-    if (top < lim || (keep && keep.has(el))) {
-      const s = Math.max(0, top - target);
-      if (s > 1) {
-        if (en.shift !== s) {
-          en.shift = s;
-          ch = true;
-        }
-      } else if (en.shift) {
-        en.shift = 0;
-        ch = true;
-      }
+    if (!en) return;
+    if (el.style.display === 'none') {
+      en.shift = 0;
+      return;
     }
+    const top = getLayoutTop(el);
+    let s = 0;
+    if (top < lim || (keep && keep.has(el))) {
+      s = Math.max(0, top - target);
+      if (s <= 1) s = 0;
+    }
+    // Un élément hors de la zone visible est remis à zéro : son décalage d’un
+    // filtrage précédent ne doit pas fausser sa position de reveal.
+    en.shift = s;
   });
-  if (ch) {
-    cachePositions();
-    renderScrollFrames();
-  }
+  // La mise en page a changé (filtre, réordonnancement…) : on recalcule toujours les
+  // positions de tous les éléments suivis puis on réapplique leur état de reveal.
+  cachePositions();
+  renderScrollFrames();
 }

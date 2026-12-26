@@ -282,14 +282,6 @@
   box-shadow: var(--shadow-card-hover);
   z-index: 2;
 }
-.project-card.is-highlighted,
-.project-card.stagger-item.is-visible.is-highlighted {
-  border-color: #00bf96;
-  box-shadow:
-    0 0 0 3px rgb(0 191 150 / 32%),
-    0 14px 30px -10px rgb(0 167 162 / 38%);
-  --lift: -3px;
-}
 .project-card.is-tilting,
 .project-card.stagger-item.is-visible.is-tilting {
   transition:

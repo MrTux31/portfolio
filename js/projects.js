@@ -6,6 +6,7 @@ let activeFilter = 'Tous',
   autoplayTimer = null,
   isAutoplay = true;
 const cardMap = new Map();
+const tiltResets = new WeakMap();
 export function initProjects() {
   renderFilterBar();
   initSpotlight();
@@ -159,12 +160,6 @@ function updateSpotlight(animate = true) {
   } else {
     applyText();
   }
-  highlightGridCard(project.id);
-}
-function highlightGridCard(activeId) {
-  cardMap.forEach((card, id) => {
-    card.classList.toggle('is-highlighted', id === activeId && isAutoplay);
-  });
 }
 function startAutoplay() {
   stopAutoplay();
@@ -254,9 +249,20 @@ function applyFilter(filter, animate = true) {
       }
     });
   cardMap.forEach((c, id) => {
-    c.style.display = vis.has(id) ? '' : 'none';
+    const show = vis.has(id);
+    c.style.display = show ? '' : 'none';
+    // On remet chaque carte à plat : pas de tilt resté figé ni d’animation en cours
+    // qui fausserait la position mesurée.
+    tiltResets.get(c)?.();
+    c.getAnimations?.().forEach((a) => a.cancel());
+    if (!show) {
+      c.classList.remove('is-visible');
+      c.style.opacity = '';
+      c.style.transform = '';
+    }
   });
-  if (!red) revealInView(g, keep);
+  if (red) cardMap.forEach((c, id) => c.classList.toggle('is-visible', vis.has(id)));
+  else revealInView(g, keep);
   let em = g.querySelector('.projects-empty');
   if (!vis.size) {
     if (!em) {
@@ -269,9 +275,11 @@ function applyFilter(filter, animate = true) {
   if (animate && !red) {
     cardMap.forEach((c, id) => {
       if (!vis.has(id)) return;
-      c.classList.add('is-visible');
       const l = c.getBoundingClientRect(),
-        f = fr.get(id);
+        inView = l.bottom > 0 && l.top < vh;
+      // Les cartes hors écran gardent leur état de reveal et apparaîtront au défilement.
+      if (!inView && !keep.has(c)) return;
+      const f = fr.get(id);
       if (f) {
         const dx = f.left - l.left,
           dy = f.top - l.top;
@@ -355,5 +363,23 @@ function attachTiltPhysics(card) {
     if (tiltRaf === null) {
       tiltRaf = requestAnimationFrame(tick);
     }
+  });
+  // Remise à plat immédiate (utilisée quand un filtre masque la carte : sans
+  // pointerleave, le tilt et le halo resteraient figés à leur dernière position).
+  tiltResets.set(card, () => {
+    rect = null;
+    targetRx = 0;
+    targetRy = 0;
+    curRx = 0;
+    curRy = 0;
+    if (tiltRaf !== null) {
+      cancelAnimationFrame(tiltRaf);
+      tiltRaf = null;
+    }
+    card.classList.remove('is-tilting');
+    card.style.setProperty('--rx', '0deg');
+    card.style.setProperty('--ry', '0deg');
+    card.style.setProperty('--gx', '50%');
+    card.style.setProperty('--gy', '50%');
   });
 }
