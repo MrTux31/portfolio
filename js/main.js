@@ -9,6 +9,7 @@ import { initSkills } from './skills.js';
 import { initTooltips } from './tooltip.js';
 import { initContact } from './contact.js';
 import { initBackToTop } from './backtotop.js';
+import { initBubbles } from './bubbles.js';
 document.addEventListener('DOMContentLoaded', () => {
 initTheme();
 initModal();
@@ -18,11 +19,11 @@ initProjects();
 initSkills();
 initTooltips();
 initContact();
-// Initialise l’observation progressive après l’injection des cartes dynamiques
 initReveal();
 initNavigation();
 initCvButton();
 initBackToTop();
+initBubbles();
 });
 function initNavigation() {
 const menuBtn = document.getElementById('mobile-menu-btn');
@@ -52,8 +53,6 @@ links.forEach((link) => {
 link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
 });
 };
-// Onglet actif calculé d’après la position réelle de défilement :
-// haut de page = Accueil, bas de page = dernière section, sinon section sous la ligne de lecture.
 const spy = () => {
 const vh = window.innerHeight || document.documentElement.clientHeight;
 const y = window.scrollY || document.documentElement.scrollTop || 0;
@@ -89,5 +88,4 @@ link.addEventListener('click', () => setActive((link.getAttribute('href') || '')
 spy();
 }
 function initCvButton() {
-// Lien natif <a href="assets/cv.pdf" download> : pas d'interception JS
 }

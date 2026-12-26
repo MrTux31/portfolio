@@ -16,8 +16,8 @@ feedback.className = 'form-feedback is-success';
 feedback.hidden = false;
 feedback.textContent =
 'Message prêt : votre client mail va s’ouvrir. (Pour envoyer directement depuis le site, vous pouvez aussi copier le message ci-dessous.)';
-// L'adresse email personnelle n'est pas fournie dans les PDF : on ouvre un brouillon mailto prêt à compléter.
-const mailto = `mailto:?subject=${subject}&body=${body}`;
+const mail = 'quentin.roma@free.fr'
+const mailto = `mailto:${mail}?subject=${subject}&body=${body}`;
 window.location.href = mailto;
 });
 if (copyBtn) {
