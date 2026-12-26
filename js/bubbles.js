@@ -78,8 +78,7 @@ export function initBubbles() {
     H = 0,
     G = 0,
     RMAX = 0,
-    DOC = 0,
-    geoKey = '';
+    DOC = 0;
   let bubbles = [],
     drops = [],
     raf = 0,
@@ -157,24 +156,18 @@ export function initBubbles() {
     RMAX = Math.min(56, (G - 12) / 2);
     syncToggle();
     DOC = measureDoc();
-    const key = `${G}|${Math.round(RMAX)}`;
-    if (key !== geoKey) {
-      geoKey = key;
-      if (RMAX < 22) {
-        bubbles = [];
-        ctx.clearRect(0, 0, W, H);
-        return;
-      }
+    if (RMAX < 22) {
       bubbles = [];
-      syncCount();
+      drops = [];
+      ctx.clearRect(0, 0, W, H);
       return;
     }
-    if (!bubbles.length && RMAX >= 22) {
-      syncCount();
-      return;
-    }
+    // Les bulles existantes sont conservées telles quelles (même position, même mouvement) :
+    // si la largeur ou le couloir disponible a changé, on les recale simplement dans les limites.
     bubbles.forEach((b) => {
       if (b.r > RMAX) b.r = RMAX;
+      const [lo, hi] = lane(b);
+      b.x = clamp(b.x, lo, hi);
       if (b.y - b.r > DOC + 130) b.y = rnd(b.r * 2, Math.max(b.r * 2 + 1, DOC - b.r * 2));
     });
     syncCount();
@@ -516,6 +509,7 @@ export function initBubbles() {
       start();
     } else {
       stop();
+      drops = [];
       ctx.clearRect(0, 0, W, H);
       canvas.style.display = 'none';
     }

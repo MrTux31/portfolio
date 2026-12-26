@@ -106,6 +106,9 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 24px);
+  /* Réserve la place de la barre de défilement même quand elle est masquée
+     (modale ouverte) : le contenu ne se décale plus et la largeur reste stable. */
+  scrollbar-gutter: stable;
 }
 body {
   margin: 0;
