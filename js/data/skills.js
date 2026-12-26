@@ -108,8 +108,8 @@ export const METHODS = [
     variant: 'doc',
     title: 'Documentation',
     description:
-      'Je documente la conception et l’usage de mes projets (UML, README, dictionnaire de données) pour un code compréhensible et transmissible.',
-    items: ['UML', 'README', 'Dictionnaire de données'],
+      'Je documente la conception et l’usage de mes projets pour les développeurs comme pour les utilisateurs : documentation technique et documentation utilisateur, pour des projets compréhensibles et transmissibles.',
+    items: ['Documentation technique', 'Documentation utilisateur'],
     icon: S('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/>'),
   },
 ];

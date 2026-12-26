@@ -30,7 +30,12 @@ export const PROJECTS = [
       },
       {
         src: 'assets/images/smartalarm-interface-blynk.webp',
-        caption: 'Page de gestion de l’alarme',
+        caption: 'Page de gestion de l’alarme sur ordinateur',
+      },
+      {
+        src: 'assets/images/smartalarm-application-mobile.webp',
+        caption:
+          'Contrôle de l’alarme via l’application mobile : état de l’alarme, boucle ouverte et boutons pour armer, désarmer ou tester l’alarme.',
       },
       { src: 'assets/images/smartalarm-modele-3d.webp', caption: 'Modèle 3D de la carte créée' },
     ],
