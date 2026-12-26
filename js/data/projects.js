@@ -151,9 +151,9 @@ export const PROJECTS = [
   },
   {
     id: 'ordonnancement',
-    title: 'Simulateur d’ordonnancement',
+    title: 'Simulateur d’ordonnancement de processus',
     subtitle:
-      'Simulateur d’ordonnancement en JavaFX et Python : diagrammes de Gantt et comparaison FIFO, Round Robin et Priorité.',
+      'Simulateur d’ordonnancement de processus en JavaFX et Python : diagrammes de Gantt et comparaison FIFO, Round Robin et Priorité.',
     context: 'Projet BUT 2 · Équipe de 4',
     yearTag: 'BUT2',
     categories: ['Java', 'Python'],
@@ -184,6 +184,16 @@ export const PROJECTS = [
       {
         src: 'assets/images/ordonnancement-gantt-processus.webp',
         caption: 'Affichage des diagrammes de Gantt par processus',
+      },
+      {
+        src: 'assets/images/ordonnancement-configuration-ordonnanceur.png',
+        caption:
+          'Fenêtre de gestion de la configuration de l’ordonnanceur : fichiers d’entrée, choix des algorithmes et enregistrement des résultats.',
+      },
+      {
+        src: 'assets/images/ordonnancement-details-processus.png',
+        caption:
+          'Affichage détaillé des informations d’un processus : informations générales et résultats d’exécution pour chaque algorithme (Round Robin, FIFO, Priorité).',
       },
     ],
     links: [
