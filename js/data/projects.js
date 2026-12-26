@@ -8,9 +8,9 @@ export const PROJECTS = [
     yearTag: 'Projet perso',
     categories: ['Embarqué & IoT', 'C++'],
     summary:
-      'Conception et développement d’une alarme connectée autonome basée sur un ESP32 avec pilotage à distance via Blynk.',
+      'Conception et développement d’une alarme domestique connectée autonome basée sur un ESP32 avec pilotage à distance via Blynk.',
     description:
-      'Conception et développement d’une alarme connectée autonome basée sur un ESP32, permettant de surveiller des zones de détection et de contrôler le système à distance.',
+      'Conception et développement d’une alarme domestique connectée autonome basée sur un ESP32, permettant de surveiller des zones de détection et de contrôler le système à distance.',
     highlights: [
       'Développement du système embarqué en C++ avec le framework Arduino.',
       'Gestion des zones de détection, de l’état de l’alarme et du déclenchement de la sirène.',
@@ -186,7 +186,12 @@ export const PROJECTS = [
         caption: 'Affichage des diagrammes de Gantt par processus',
       },
     ],
-    links: [],
+    links: [
+      {
+        label: 'Code source (GitHub)',
+        url: 'https://github.com/MrTux31/Application-Processus-Java-Python',
+      },
+    ],
   },
   {
     id: 'ecommerce-php',
